@@ -50,11 +50,13 @@ module OmniAI
         CLAUDE_OPUS_4_8 = "claude-opus-4-8"
         CLAUDE_OPUS_5 = "claude-opus-5"
         CLAUDE_OPUS_5_5 = "claude-opus-5-5"
+        CLAUDE_OPUS_5_6 = "claude-opus-5-6"
         CLAUDE_SONNET_4_0 = "claude-sonnet-4-0"
         CLAUDE_SONNET_4_5 = "claude-sonnet-4-5"
         CLAUDE_SONNET_4_6 = "claude-sonnet-4-6"
         CLAUDE_SONNET_5 = "claude-sonnet-5"
         CLAUDE_SONNET_5_5 = "claude-sonnet-5-5"
+        CLAUDE_SONNET_5_6 = "claude-sonnet-5-6"
         CLAUDE_FABLE_5 = "claude-fable-5"
         CLAUDE_FABLE_5_1 = "claude-fable-5-1"
         CLAUDE_FABLE_5_2 = "claude-fable-5-2"
@@ -67,8 +69,9 @@ module OmniAI
       DEFAULT_MODEL = Model::CLAUDE_SONNET
 
       # Models that reject `temperature` with a 400 ("`temperature` is deprecated for this model"), even with
-      # thinking omitted. Every entry below was verified live against the API (Opus 4.8 and Fable 5.1/5.2 on 2026-11-12,
-      # Haiku 5.5 on 2026-10-07, Sonnet 5.5 on 2026-09-28, the rest on 2026-09-26).
+      # thinking omitted. Every entry below was verified live against the API (Opus 5.6 and Sonnet 5.6 on 2026-12-21,
+      # Opus 4.8 and Fable 5.1/5.2 on 2026-11-12, Haiku 5.5 on 2026-10-07, Sonnet 5.5 on 2026-09-28, the rest on
+      # 2026-09-26).
       #
       # Models absent from this list pass `temperature` through unchanged. That is deliberate: an unlisted
       # model that rejects it surfaces a loud API error the caller can act on, whereas over-applying the guard
@@ -78,8 +81,10 @@ module OmniAI
         Model::CLAUDE_OPUS_4_8,
         Model::CLAUDE_OPUS_5,
         Model::CLAUDE_OPUS_5_5,
+        Model::CLAUDE_OPUS_5_6,
         Model::CLAUDE_SONNET_5,
         Model::CLAUDE_SONNET_5_5,
+        Model::CLAUDE_SONNET_5_6,
         Model::CLAUDE_HAIKU_5_5,
         Model::CLAUDE_FABLE_5_1,
         Model::CLAUDE_FABLE_5_2,

@@ -973,6 +973,18 @@ RSpec.describe OmniAI::Anthropic::Chat do
       it { expect(payload).not_to have_key(:temperature) }
     end
 
+    context "with Claude Opus 5.6" do
+      let(:model) { OmniAI::Anthropic::Chat::Model::CLAUDE_OPUS_5_6 }
+
+      it { expect(payload).not_to have_key(:temperature) }
+    end
+
+    context "with Claude Sonnet 5.6" do
+      let(:model) { OmniAI::Anthropic::Chat::Model::CLAUDE_SONNET_5_6 }
+
+      it { expect(payload).not_to have_key(:temperature) }
+    end
+
     context "with a model that accepts temperature" do
       let(:model) { accepting_model }
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.14.0
+
+### Added
+
+- `Chat::Model::CLAUDE_OPUS_5_6` (`"claude-opus-5-6"`) and `CLAUDE_SONNET_5_6` (`"claude-sonnet-5-6"`).
+
+  Both reject any `temperature` with a 400 (verified live 2026-12-21), so it is now omitted for them (`TEMPERATURE_UNSUPPORTED_MODELS`). Opt-in only: `CLAUDE_OPUS`, `CLAUDE_SONNET`, `CLAUDE_HAIKU` and the default model are unchanged.
+
+  Sonnet 5.6 completions were verified live, plain and with `thinking: { effort: "low" }`. Opus 5.6 completions were not: it requires 30-day data retention on the organization, and requests without it return a 400.
+
+  Per the [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide) and [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) migration guides, both always think: `thinking: true`, `thinking: { budget_tokens: }` and `{ type: "disabled" }` return a 400, and the default effort is `medium`.
+
+  Because both think even when `thinking` is omitted, the default `max_tokens` (4,096) covers thinking and answer and can return no text. Pass `thinking: { effort: }` (applies the 32,768 floor) or a larger `max_tokens`.
+
 ## 3.13.0
 
 ### Added
