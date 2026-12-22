@@ -928,6 +928,12 @@ RSpec.describe OmniAI::Anthropic::Chat do
     end
   end
 
+  describe "Model" do
+    it { expect(described_class::Model::CLAUDE_SONNET).to eql("claude-sonnet-5-6") }
+    it { expect(described_class::Model::CLAUDE_OPUS).to eql("claude-opus-5-5") }
+    it { expect(described_class::DEFAULT_MODEL).to eql("claude-sonnet-5-6") }
+  end
+
   describe "#payload" do
     subject(:payload) { described_class.new("Hi", client:, model:, temperature: 0.5, **options).payload }
 
