@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.15.0
+
+### Changed
+
+- The generic `CLAUDE_SONNET` alias now points to `CLAUDE_SONNET_5_6` (was `CLAUDE_SONNET_5`). `DEFAULT_MODEL` follows `CLAUDE_SONNET`, so **the default model is now `claude-sonnet-5-6`** for every call without `model:`. `CLAUDE_OPUS` stays on `CLAUDE_OPUS_5_5`. Pin `CLAUDE_SONNET_5` to keep the previous model.
+
+  Per Anthropic's [migration guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide), coming from Sonnet 5:
+
+  - The default effort is `medium` (was `high`). Pass `thinking: { effort: "high" }` to keep the previous level.
+  - When thinking blocks are sent back, changing the system prompt, the tools or any earlier message returns a 400. Keep conversations append-only.
+  - `thinking: true`, `thinking: { budget_tokens: }` and `thinking: { type: "disabled" }` return a 400.
+  - It thinks even when `thinking` is omitted, so the default `max_tokens` (4,096) covers thinking and answer and can return no text. Pass `thinking: { effort: }` (applies the 32,768 floor) or a larger `max_tokens`.
+  - Every computer tool version before `computer_toolset_20260801` returns a 400, including the `computer_20241022` that `OmniAI::Anthropic::Computer` sends.
+
 ## 3.14.0
 
 ### Added
